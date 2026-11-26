@@ -227,7 +227,7 @@ options are as easy as Full.
   subject → habit mapping, editable in Settings).
 - **Honesty rules**, all in `blockedReason()`: past days need a reason and
   lock 48 hours after they end; Reserves are capped per habit per week;
-  Bedtime logs only 9pm–3am (and 1am still counts as the night before);
+  Bedtime logs only in its Schedule window (and 1am still counts as the night before);
   habits fed by Focus Desk can't be marked Full by hand.
 - **Schedule** (Settings → Schedule): every time and length Habits, Focus
   Desk and Desk use. Stored in `habits:settings` (`sleep.bedtime`,
@@ -277,6 +277,11 @@ options are as easy as Full.
   shows at the top. The maths is `weekReview()` in the pure block, and the
   question wording is `REVIEW_QS` (export) plus the labels in the HTML.
   Reviews are in the export.
+
+- **How to use guide**: a collapsed `<details id="guide">` at the bottom of
+  Focus Desk and Habits, owner-only. Its numbers are `data-g` spans filled
+  from the Schedule by `renderGuide()`. Change a feature, change its line
+  here too.
 
 ## Desk (`desk/`)
 

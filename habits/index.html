@@ -151,6 +151,12 @@ textarea.field{min-height:68px;resize:vertical;line-height:1.45}
 .rv-stats .stat b{font-size:17px;overflow-wrap:anywhere}
 .rv-q{display:flex;flex-direction:column;gap:6px}
 .rv-said p:last-child{white-space:pre-wrap}
+/* owner-only "How to use" guide at the bottom; numbers in [data-g] come from the Schedule */
+.guide{border-top:1px solid var(--line);padding-top:16px;margin-top:8px}
+.guide summary{cursor:pointer;font-weight:700;font-size:16px}
+.guide h3{font-size:15px;margin:20px 0 8px}
+.guide ul{margin:0;padding-left:20px;display:grid;gap:6px;max-width:68ch}
+.guide li{font-size:14px;line-height:1.5}
 </style>
 </head>
 <body>
@@ -299,6 +305,39 @@ textarea.field{min-height:68px;resize:vertical;line-height:1.45}
       </section>
     </div>
   </div>
+  <details class="guide owner-only" id="guide">
+    <summary>How to use Habits</summary>
+    <h3>Every day</h3>
+    <ul>
+      <li>Tap <b>Full</b>, <b>Minimum</b> or <b>Reserve</b> on each habit. Minimum is the small version for a bad day, and it counts. Tap it again to clear it.</li>
+      <li><b>Reserve</b> is for a day you genuinely can't: pick a reason. Each habit has a few a week (the dots, set in Settings). It protects that habit's streak but doesn't count for Learning or Showed up.</li>
+      <li>Study habits linked to Focus Desk get Full only from a <b data-g="fullMin"></b>-min block there. You can still tap Minimum here.</li>
+      <li><b>Missed yesterday?</b> The banner says so. Do the minimum today: one miss doesn't hurt, two in a row does.</li>
+      <li><b>Forgot to log?</b> Fill in a past day: pick the day, say what happened, then tap. Up to 48 hours back.</li>
+    </ul>
+    <h3>Sleep</h3>
+    <ul>
+      <li><b>Morning:</b> the Last night card asks when lights went off, when you woke, and how rested you feel (1–5). Save it once.</li>
+      <li><b>Bedtime</b> is logged in the evening only: Full = lights off by your target, Minimum = within <b data-g="margin"></b> min after. <b>Move <span data-g="move"></span> min earlier</b> moves your bedtime and wake target.</li>
+      <li>After 10 nights rated 4 or 5, the Sleep section estimates how much sleep you need. <b>Use my estimate</b> in Settings → Schedule puts it in.</li>
+    </ul>
+    <h3>Streaks</h3>
+    <ul>
+      <li><b>Learning:</b> days with a Full or Minimum on a Learning habit. <b>Showed up:</b> the same for any habit, job search included. Tick which habits are Learning in Settings.</li>
+      <li>The buttons above the 26-week grid chart Learning, Showed up, or one habit.</li>
+      <li>A weekly habit counts when you hit its target that week. A new target starts next Monday, so raising one never breaks a streak.</li>
+    </ul>
+    <h3>Every week</h3>
+    <ul>
+      <li>Sunday: open <b>Weekly review</b>, look at the numbers, answer three questions. Your "one change" shows at the top next week.</li>
+    </ul>
+    <h3>Settings</h3>
+    <ul>
+      <li><b>Schedule:</b> every time and length Habits, Focus Desk and Desk use. Change one here and all three follow.</li>
+      <li>Add, rename, reorder or archive habits. Archiving keeps the history.</li>
+      <li>Everything is saved in this browser only. To move it, use Export on one device and Import backup on the other.</li>
+    </ul>
+  </details>
 </main>
 
 <script>
@@ -1121,8 +1160,10 @@ function render(){
   syncBedtime();
   const bed = habits.find(h => h.window && h.active !== false);
   $('pastWhy').textContent = 'Older days are locked.' + (bed ? ' ' + bed.name + ' is only logged on the night itself, ' + niceTime(bed.window[0]) + '–' + niceTime(bed.window[1]) + '.' : '');
-  renderToday(); renderPast(); renderStreaks(); renderSleep(); renderReview(); renderSettings();
+  renderToday(); renderPast(); renderStreaks(); renderSleep(); renderReview(); renderSettings(); renderGuide();
 }
+function renderGuide(){ const g = Object.assign({}, sched(), {margin:BEDTIME_MARGIN, move:MOVE_STEP}); document.querySelectorAll('#guide [data-g]').forEach(n => { n.textContent = g[n.dataset.g]; }); }
+
 /* /habits/#reserve=<habitId>&reason=<text> (from Focus Desk's "Not tonight"): open that habit's
    Reserve picker for today with the reason filled in, scroll to it and highlight it briefly. */
 function reserveFromHash(){

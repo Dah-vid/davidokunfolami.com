@@ -258,6 +258,12 @@ body[data-phase="idle"] .rule .kw{color:var(--muted)}
 .streak-status a,.subject-row a{color:var(--ink)}
 .quiet-banner{font-size:14px;color:var(--muted);border-left:3px solid var(--line);padding:6px 12px}
 .subject-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+/* owner-only "How to use" guide at the bottom; numbers in [data-g] come from the Schedule */
+.guide{border-top:1px solid var(--line);padding-top:16px;margin-top:8px}
+.guide summary{cursor:pointer;font-weight:700;font-size:16px}
+.guide h3{font-size:15px;margin:20px 0 8px}
+.guide ul{margin:0;padding-left:20px;display:grid;gap:6px;max-width:68ch}
+.guide li{font-size:14px;line-height:1.5}
 </style>
 </head>
 <body>
@@ -514,6 +520,38 @@ body[data-phase="idle"] .rule .kw{color:var(--muted)}
       </section>
     </div>
   </div>
+  <details class="guide owner-only" id="guide">
+    <summary>How to use Focus Desk</summary>
+    <h3>Run a block</h3>
+    <ul>
+      <li>Write what this block is for, pick a subject, set the length with − and +, then press <b>Start block</b> (or Space).</li>
+      <li>Want to switch to something else? Press D and write it in the Distraction journal instead. Deal with it at the break.</li>
+      <li><b>End block</b> stops early and still saves the minutes you did.</li>
+      <li>At the end, write where you got to and what's next. It shows at the top next time. After a Build block it also asks for the next 15-min task, which you can use as the next goal.</li>
+    </ul>
+    <h3>Habits fill in by themselves</h3>
+    <ul>
+      <li>A saved block on NeetCode, Build, System design or Textbook logs to Habits: <b data-g="fullMin"></b>+ min is Full, <b data-g="minMin"></b>+ min is Minimum, less logs nothing.</li>
+      <li>Full on those habits only comes from a block here. You can still tap Minimum in Habits.</li>
+    </ul>
+    <h3>Cards that show up on their own</h3>
+    <ul>
+      <li><b>Morning:</b> your last "where I got to" note is at the top.</li>
+      <li><b>Late start:</b> if you sit down more than <b data-g="grace"></b> min after your wake target, it offers one block that ends before your cutoff, or says there isn't time and job search moves to tonight.</li>
+      <li><b>Evening:</b> after your evening start, if you haven't done a block today, it suggests a <b data-g="studyMin"></b>-min block on the subject furthest behind this week. <b>Not tonight</b> takes you to Habits to log a Reserve. <b>Full block instead</b> puts the normal length back.</li>
+      <li><b>Job search:</b> a reminder in the evening until it's logged in Habits today.</li>
+      <li><b>Wind-down:</b> from <b data-g="windLead"></b> min before bedtime it says rest, and blocks are capped at <b data-g="studyMin"></b> min.</li>
+    </ul>
+    <h3>Today list</h3>
+    <ul>
+      <li>Press <b>Edit</b>, pick a day, one thing per line. It shows on that weekday here and on Desk.</li>
+    </ul>
+    <h3>Times and your data</h3>
+    <ul>
+      <li>Every time and length comes from <a href="/habits/">Habits</a> → Settings → Schedule. Change them there.</li>
+      <li>Everything is saved in this browser only. To move it, use Settings → Export on one device and Import backup on the other.</li>
+    </ul>
+  </details>
 </main>
 
 <footer class="site-footer">
@@ -1575,7 +1613,8 @@ function renderStreak(){
 $('streakBtn').onclick = () => { const s = $('streak'); s.hidden = !s.hidden; $('streakBtn').setAttribute('aria-expanded', String(!s.hidden)); };
 
 /* ---------- boot ---------- */
-function renderAll(){ renderTimer(); renderTags(); renderJournal(); renderRules(); renderWeek(); renderSetup(); renderStreak(); fillSettings(); }
+function renderGuide(){ const g = Object.assign({}, sched()); document.querySelectorAll('#guide [data-g]').forEach(n => { n.textContent = g[n.dataset.g]; }); }
+function renderAll(){ renderGuide(); renderTimer(); renderTags(); renderJournal(); renderRules(); renderWeek(); renderSetup(); renderStreak(); fillSettings(); }
 renderAll();
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { tick(); renderWeek(); renderStreak(); } });
 })();
